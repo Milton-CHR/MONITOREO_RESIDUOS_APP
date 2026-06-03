@@ -1,0 +1,260 @@
+#:import SectionCard widgets.section_card.section_card.SectionCard
+#:import RoundedButton widgets.rounded_button.rounded_button.RoundedButton
+
+<HomeScreen>:
+
+    FloatLayout:
+
+        canvas.before:
+            Color:
+                rgba: 0.93, 0.96, 0.94, 1
+
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        ScrollView:
+            size_hint: 1, 1
+
+            BoxLayout:
+                orientation: "vertical"
+                spacing: 20
+                padding: 18
+                size_hint_y: None
+                height: self.minimum_height
+
+                # =====================================
+                # HEADER
+                # =====================================
+
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: 150
+                    padding: 18
+
+                    canvas.before:
+                        Color:
+                            rgba: 0.15, 0.45, 0.28, 1
+
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [30]
+
+                    Label:
+                        text: "EcoReporta"
+                        font_size: "34sp"
+                        bold: True
+                        color: 1,1,1,1
+
+                    Label:
+                        text: "Monitoreo ciudadano de residuos"
+                        font_size: "14sp"
+                        color: 0.9,0.95,0.9,1
+
+                # =====================================
+                # TIP / RETO
+                # =====================================
+
+                SectionCard:
+                    height: 400
+
+                    canvas.before:
+                        Color:
+                            rgba: 0.80, 0.93, 0.82, 1
+
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [24]
+
+                    Label:
+                        text: root.random_tip
+                        font_size: "28sp"
+                        bold: True
+                        halign: "center"
+                        valign: "middle"
+                        text_size: self.width - 20, None
+                        color: 0.1,0.1,0.1,1
+
+                # =====================================
+                # DATOS
+                # =====================================
+
+                SectionCard:
+                    height: 360
+
+                    canvas.before:
+                        Color:
+                            rgba: 0.84, 0.92, 1, 1
+
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [24]
+
+                    Label:
+                        text: "DATOS"
+                        font_size: "22sp"
+                        bold: True
+                        size_hint_y: None
+                        height: 30
+                        color: 0.1,0.1,0.1,1
+
+                    # FECHA
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: 45
+
+                        Label:
+                            text: "FECHA"
+                            bold: True
+                            font_size: "16sp"
+                            halign: "left"
+                            text_size: self.size
+                            color: 0.1,0.1,0.1,1
+
+                        Label:
+                            text: root.current_date
+                            font_size: "16sp"
+                            halign: "right"
+                            text_size: self.size
+                            color: 0.25,0.25,0.25,1
+
+                    # DIRECCION
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: 80
+
+                        Label:
+                            text: "DIRECCION"
+                            bold: True
+                            font_size: "16sp"
+                            size_hint_x: 0.35
+                            halign: "left"
+                            valign: "middle"
+                            text_size: self.size
+                            color: 0.1,0.1,0.1,1
+
+                        Label:
+                            text: root.current_address
+                            font_size: "15sp"
+                            size_hint_x: 0.65
+                            halign: "right"
+                            valign: "middle"
+                            text_size: self.size
+                            color: 0.25,0.25,0.25,1
+
+                    Spinner:
+                        text: "Seleccionar zona"
+                        id: zone_spinner
+
+                        values:
+                            [
+                            "Plan 3000",
+                            "Villa Primero de Mayo",
+                            "Pampa de la Isla"
+                            ]
+
+                        size_hint_y: None
+                        height: 58
+                        background_normal: ""
+                        background_color: 0.2,0.55,0.35,1
+
+                    TextInput:
+                        id: detalle_input
+                        hint_text: "Detalle adicional de direccion"
+                        multiline: False
+                        size_hint_y: None
+                        height: 58
+
+                # =====================================
+                # ESTADO SERVICIO
+                # =====================================
+
+                SectionCard:
+                    height: 310
+
+                    canvas.before:
+                        Color:
+                            rgba: 1, 0.92, 0.82, 1
+
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [24]
+
+                    Label:
+                        text: "ESTADO DEL SERVICIO"
+                        font_size: "22sp"
+                        bold: True
+                        size_hint_y: None
+                        height: 30
+                        color: 0.1,0.1,0.1,1
+
+                    BoxLayout:
+                        spacing: 10
+                        size_hint_y: None
+                        height: 62
+
+                        RoundedButton:
+                            id: btn_retrasado
+                            text: "Retrasado"
+                            bg_color: [0.25,0.55,0.38,1]
+                            on_release:
+                                root.select_status(
+                                "btn_retrasado",
+                                "retrasado"
+                                )
+
+                        RoundedButton:
+                            id: btn_no_recolectado
+                            text: "No recolectado"
+                            bg_color: [0.25,0.55,0.38,1]
+                            on_release:
+                                root.select_status(
+                                "btn_no_recolectado",
+                                "no_recolectado"
+                                )
+
+                        RoundedButton:
+                            id: btn_acumulacion
+                            text: "Acumulacion"
+                            bg_color: [0.25,0.55,0.38,1]
+                            on_release:
+                                root.select_status(
+                                "btn_acumulacion",
+                                "acumulacion_detectada"
+                                )
+
+                    TextInput:
+                        id: observacion_input
+                        hint_text: "Observacion opcional"
+                        multiline: True
+                        size_hint_y: None
+                        height: 140
+
+                # =====================================
+                # BOTONES
+                # =====================================
+
+                BoxLayout:
+                    spacing: 15
+                    size_hint_y: None
+                    height: 65
+
+                    RoundedButton:
+                        text: "Limpiar"
+                        bg_color: [0.80,0.18,0.18,1]
+
+                        on_release:
+                            root.clear_form()
+                    RoundedButton:
+                        text: "Guardar Reporte"
+
+                        bg_color: [0.1,0.6,0.3,1]
+                        on_release:
+                            root.save_report()

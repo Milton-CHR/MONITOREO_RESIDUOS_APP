@@ -1,0 +1,48 @@
+# Python
+
+**pycache**/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual Environment
+
+venv/
+env/
+
+# Buildozer
+
+.buildozer/
+bin/
+
+# Android
+
+*.apk
+*.aab
+
+# Logs
+
+*.log
+
+# Linux
+
+*.swp
+*~
+
+# VS Code
+
+.vscode/
+
+# JetBrains
+
+.idea/
+
+# Environment
+
+.env
+.env.*
+
+# System
+
+.DS_Store
+Thumbs.db

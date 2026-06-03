@@ -1,0 +1,42 @@
+<RoundedButton>:
+
+    background_normal: ""
+    background_down: ""
+    background_color: 0,0,0,0
+    border: 0,0,0,0
+
+    color: 1,1,1,1
+    bold: True
+    font_size: "15sp"
+
+    canvas.before:
+
+        Color:
+            rgba:
+                (
+                root.active_color
+                if root.is_selected
+                else root.bg_color
+                )
+
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [30]
+
+    canvas.after:
+
+        Color:
+            rgba: 1,1,1,0.06
+
+        Line:
+            rounded_rectangle:
+                (
+                self.x,
+                self.y,
+                self.width,
+                self.height,
+                30
+                )
+
+            width: 1.2
