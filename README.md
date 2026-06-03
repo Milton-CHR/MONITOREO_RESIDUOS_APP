@@ -72,7 +72,7 @@ python main.py
 
 ## Pantalla Principal
 
-![Pantalla Principal](assets/images/apk.png)
+![Pantalla Principal](assets/images/apk.jpg)
 
 ## Base de Datos
 
