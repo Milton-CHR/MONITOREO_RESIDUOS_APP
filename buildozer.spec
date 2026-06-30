@@ -19,6 +19,8 @@ orientation = portrait
 
 fullscreen = 0
 
+icon.filename = icono.png
+
 
 android.api = 33
 android.minapi = 21

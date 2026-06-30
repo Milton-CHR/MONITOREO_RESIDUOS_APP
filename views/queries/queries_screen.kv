@@ -1,0 +1,256 @@
+#:import SectionCard widgets.section_card.section_card.SectionCard
+
+<QueriesScreen>:
+
+    BoxLayout:
+
+        orientation: "vertical"
+
+        canvas.before:
+
+            Color:
+                rgba: 0.93, 0.96, 0.94, 1
+
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        ScrollView:
+
+            size_hint: 1, 1
+
+            BoxLayout:
+
+                orientation: "vertical"
+
+                spacing: 20
+
+                padding: 18
+
+                size_hint_y: None
+
+                height: self.minimum_height
+
+                # ==========================
+                # HEADER
+                # ==========================
+
+                BoxLayout:
+
+                    orientation: "vertical"
+
+                    size_hint_y: None
+
+                    height: 150
+
+                    padding: 18
+
+                    canvas.before:
+
+                        Color:
+                            rgba: 0.15, 0.45, 0.28, 1
+
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [30]
+
+                    Label:
+
+                        text: "EcoReporta"
+
+                        font_size: "34sp"
+
+                        bold: True
+
+                        color: 1,1,1,1
+
+                    Label:
+
+                        text: "Consultas SQL"
+
+                        font_size: "24sp"
+
+                        color: 0.9,0.95,0.9,1
+
+                # ==========================
+                # ESTADOS
+                # ==========================
+
+                SectionCard:
+
+                    height: 220
+
+                    canvas.before:
+
+                        Color:
+                            rgba: 0.65, 0.82, 0.95, 1
+
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [24]
+
+                    Label:
+
+                        text: "REPORTES POR ESTADO"
+
+                        font_size: "20sp"
+
+                        bold: True
+
+                        size_hint_y: None
+
+                        height: 40
+
+                    Label:
+
+                        text: root.estados_text
+
+                        font_size: "20sp"
+
+                        bold: True
+
+                        color: 0.1,0.1,0.1,1
+
+                        halign: "center"
+
+                        valign: "middle"
+
+                        text_size: self.width, None
+
+                # ==========================
+                # TOP ZONAS
+                # ==========================
+
+                SectionCard:
+
+                    height: 260
+
+                    canvas.before:
+
+                        Color:
+                            rgba: 0.95, 0.78, 0.58, 1
+
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [24]
+
+                    Label:
+
+                        text: "TOP ZONAS"
+
+                        font_size: "20sp"
+
+                        bold: True
+
+                        size_hint_y: None
+
+                        height: 40
+
+                    Label:
+
+                        text: root.zonas_text
+
+                        font_size: "20sp"
+
+                        bold: True
+
+                        color: 0.1,0.1,0.1,1
+
+                        halign: "center"
+
+                        valign: "middle"
+
+                        text_size: self.width, None
+
+                # ==========================
+                # ULTIMOS REPORTES
+                # ==========================
+
+                SectionCard:
+
+                    height: 600
+
+                    canvas.before:
+
+                        Color:
+                            rgba: 0.60, 0.85, 0.65, 1
+
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [24]
+
+                    Label:
+
+                        text: "ULTIMOS REPORTES"
+
+                        font_size: "20sp"
+
+                        bold: True
+
+                        size_hint_y: None
+
+                        height: 40
+
+                    Label:
+
+                        text: root.recientes_text
+
+                        font_size: "20sp"
+
+                        color: 0.1,0.1,0.1,1
+
+
+                        halign: "left"
+
+                        valign: "top"
+
+                        text_size: self.width - 20, None
+
+        # ==========================
+        # NAVEGACION
+        # ==========================
+
+        BoxLayout:
+
+            size_hint_y: None
+
+            height: 65
+
+            spacing: 10
+
+            RoundedButton:
+
+                text: "Inicio"
+
+                bg_color: [0.15,0.45,0.28,1]
+
+                on_release:
+                    app.root.current = "home"
+
+            RoundedButton:
+
+                text: "SQL"
+
+                bg_color: [0.15,0.45,0.28,1]
+
+            RoundedButton:
+
+                text: "Datos"
+
+                bg_color: [0.15,0.45,0.28,1]
+
+                on_release:
+                    app.root.current = "analytics"
+
+            RoundedButton:
+
+                text: "Graf"
+
+                bg_color: [0.15,0.45,0.28,1]
+
+                on_release:
+                    app.root.current = "charts"

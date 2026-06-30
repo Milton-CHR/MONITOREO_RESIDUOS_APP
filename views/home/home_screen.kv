@@ -3,7 +3,9 @@
 
 <HomeScreen>:
 
-    FloatLayout:
+    BoxLayout:
+
+        orientation: "vertical"
 
         canvas.before:
             Color:
@@ -258,3 +260,44 @@
                         bg_color: [0.1,0.6,0.3,1]
                         on_release:
                             root.save_report()
+        BoxLayout:
+
+            size_hint_y: None
+
+            height: 65
+
+            spacing: 10
+
+            RoundedButton:
+
+                text: "Inicio"
+
+                bg_color: [0.15,0.45,0.28,1]
+
+
+            RoundedButton:
+
+                text: "SQL"
+
+                bg_color: [0.15,0.45,0.28,1]
+
+                on_release:
+                    app.root.current = "queries"
+
+            RoundedButton:
+
+                text: "Datos"
+
+                bg_color: [0.15,0.45,0.28,1]
+
+                on_release:
+                    app.root.current = "analytics"
+
+            RoundedButton:
+
+                text: "Graf"
+
+                bg_color: [0.15,0.45,0.28,1]
+
+                on_release:
+                    app.root.current = "charts"
